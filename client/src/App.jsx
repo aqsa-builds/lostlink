@@ -1,34 +1,40 @@
-import { Routes, Route, NavLink } from 'react-router-dom';
-import { useAuth } from './hooks/useAuth';
+import { Routes, Route } from 'react-router-dom';
+import { Toaster } from 'react-hot-toast';
 import ProtectedRoute from './components/ProtectedRoute';
+import AdminRoute from './components/AdminRoute';
+import Navbar from './components/Navbar';
+import Footer from './components/Footer';
 import Home from './pages/Home';
 import Login from './pages/Login';
 import Register from './pages/Register';
 import Profile from './pages/Profile';
-
-function TempNav() {
-  const { user } = useAuth();
-  return (
-    <nav className="nav">
-      <NavLink to="/">Home</NavLink>
-      {!user && <NavLink to="/login">Login</NavLink>}
-      {!user && <NavLink to="/register">Register</NavLink>}
-      {user && <NavLink to="/profile">Profile</NavLink>}
-    </nav>
-  );
-}
+import Browse from './pages/Browse';
+import ItemDetails from './pages/ItemDetails';
+import ReportItem from './pages/ReportItem';
+import Dashboard from './pages/Dashboard';
+import Messages from './pages/Messages';
+import Admin from './pages/Admin';
+import NotFound from './pages/NotFound';
 
 export default function App() {
   return (
     <>
-      <TempNav />
+      <Toaster position="top-right" />
+      <Navbar />
       <Routes>
         <Route path="/" element={<Home />} />
+        <Route path="/browse" element={<Browse />} />
+        <Route path="/items/:id" element={<ItemDetails />} />
         <Route path="/login" element={<Login />} />
         <Route path="/register" element={<Register />} />
         <Route path="/profile" element={<ProtectedRoute><Profile /></ProtectedRoute>} />
-        <Route path="*" element={<p className="container">404 - Page not found</p>} />
+        <Route path="/report" element={<ProtectedRoute><ReportItem /></ProtectedRoute>} />
+        <Route path="/dashboard" element={<ProtectedRoute><Dashboard /></ProtectedRoute>} />
+        <Route path="/messages" element={<ProtectedRoute><Messages /></ProtectedRoute>} />
+        <Route path="/admin" element={<AdminRoute><Admin /></AdminRoute>} />
+        <Route path="*" element={<NotFound />} />
       </Routes>
+      <Footer />
     </>
   );
 }

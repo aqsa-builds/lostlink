@@ -1,26 +1,1556 @@
+
 :root {
   --primary: #2563eb;
   --primary-dark: #1d4ed8;
   --danger: #dc2626;
   --success: #16a34a;
-  --bg: #f3f4f6;
-  --text: #111827;
+  --bg: #f8fafc;
+  --text: #1e293b;
+  --muted: #64748b;
+  --border: #e2e8f0;
+  --white: #ffffff;
 }
-* { box-sizing: border-box; }
-body { margin: 0; font-family: Arial, sans-serif; background: var(--bg); color: var(--text); }
-.container { max-width: 1000px; margin: 0 auto; padding: 1rem; }
-.card { background: #fff; padding: 1.5rem; border-radius: 8px; box-shadow: 0 1px 4px rgba(0,0,0,.1); max-width: 420px; margin: 2rem auto; }
-.form-group { margin-bottom: 1rem; display: flex; flex-direction: column; }
-.form-group label { margin-bottom: .3rem; font-weight: bold; }
-.input { padding: .6rem; border: 1px solid #ccc; border-radius: 6px; font-size: 1rem; }
-.input.invalid { border-color: var(--danger); }
-.error-text { color: var(--danger); font-size: .85rem; margin-top: .25rem; }
-.btn { background: var(--primary); color: #fff; border: 0; padding: .6rem 1rem; border-radius: 6px; font-size: 1rem; cursor: pointer; }
-.btn:hover { background: var(--primary-dark); }
-.btn:disabled { opacity: .6; cursor: not-allowed; }
-.alert { padding: .7rem; border-radius: 6px; margin-bottom: 1rem; }
-.alert-error { background: #fee2e2; color: var(--danger); }
-.alert-success { background: #dcfce7; color: var(--success); }
-.nav { background: #fff; display: flex; gap: 1rem; padding: 1rem; flex-wrap: wrap; box-shadow: 0 1px 4px rgba(0,0,0,.1); }
-.nav a { text-decoration: none; color: var(--text); }
-.nav a.active { color: var(--primary); font-weight: bold; }
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+  min-width: 320px;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+img {
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.container {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 24px;
+}
+
+/* General Card */
+
+.card {
+  background: var(--white);
+  padding: 24px;
+  border-radius: 12px;
+  box-shadow: 0 2px 12px rgba(15, 23, 42, 0.06);
+  max-width: 420px;
+  margin: 24px auto;
+}
+
+/* Forms */
+
+.form-group {
+  margin-bottom: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.form-group label {
+  font-weight: 600;
+  color: var(--text);
+}
+
+.input {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font-size: 15px;
+  background: var(--white);
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.input:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+}
+
+.input.invalid {
+  border-color: var(--danger);
+}
+
+.error-text {
+  color: var(--danger);
+  font-size: 13px;
+  margin-top: 4px;
+}
+
+/* Buttons */
+
+.btn {
+  background: var(--primary);
+  color: var(--white);
+  border: none;
+  padding: 11px 20px;
+  border-radius: 8px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.2s;
+}
+
+.btn:hover {
+  background: var(--primary-dark);
+  transform: translateY(-1px);
+}
+
+.btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* Alerts */
+
+.alert {
+  padding: 12px 16px;
+  border-radius: 8px;
+  margin-bottom: 16px;
+}
+
+.alert-error {
+  background: #fee2e2;
+  color: var(--danger);
+}
+
+.alert-success {
+  background: #dcfce7;
+  color: var(--success);
+}
+
+/* Navigation */
+
+.nav {
+  background: var(--white);
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  padding: 16px 32px;
+  flex-wrap: wrap;
+  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
+  border-bottom: 1px solid var(--border);
+}
+
+.nav a {
+  text-decoration: none;
+  color: #475569;
+  font-size: 16px;
+  font-weight: 500;
+  transition: color 0.2s;
+}
+
+.nav a:hover {
+  color: var(--primary);
+}
+
+.nav a.active {
+  color: var(--primary);
+  font-weight: 700;
+}
+
+/* Responsive */
+
+@media (max-width: 768px) {
+  .container {
+    padding: 16px;
+  }
+
+  .nav {
+    gap: 16px;
+    padding: 14px 18px;
+  }
+
+  .nav a {
+    font-size: 14px;
+  }
+
+  .card {
+    width: 100%;
+    padding: 18px;
+  }
+}
+
+@media (max-width: 480px) {
+  .nav {
+    gap: 12px;
+  }
+
+  .container {
+    padding: 12px;
+  }
+}
+
+
+/* ============================================
+   LOSTLINK 
+
+   1. Claim Management
+   2. Matching Algorithm
+   3. User Dashboard
+
+   Append to the bottom of shared index.css.
+
+   Existing shared classes and theme variables
+   are reused for design consistency.
+   ============================================ */
+
+
+/* ============================================
+   1. CLAIM FORM
+   ============================================ */
+
+.claim-form.card {
+  width: 100%;
+  max-width: 760px;
+}
+
+.claim-form-header {
+  margin-bottom: 20px;
+}
+
+.claim-form-header h2 {
+  margin-bottom: 6px;
+}
+
+.claim-form-header p {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.claim-item-summary {
+  padding: 16px;
+  margin-bottom: 20px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+
+.claim-item-summary h3 {
+  margin-bottom: 10px;
+}
+
+.claim-item-summary p {
+  margin-bottom: 6px;
+  overflow-wrap: anywhere;
+}
+
+.claim-item-image {
+  display: block;
+  width: 100%;
+  max-width: 200px;
+  height: 150px;
+  object-fit: cover;
+  border-radius: 8px;
+  margin-bottom: 12px;
+}
+
+.claim-form .claim-textarea {
+  min-height: 120px;
+  resize: vertical;
+}
+
+.claim-form .claim-textarea[aria-invalid="true"] {
+  border-color: var(--danger);
+}
+
+.claim-character-count {
+  display: block;
+  margin-top: 5px;
+  font-size: 12px;
+  color: var(--muted);
+  text-align: right;
+}
+
+.claim-information {
+  padding: 14px;
+  margin: 18px 0;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--primary);
+  border-radius: 8px;
+}
+
+.claim-information p {
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.claim-information p + p {
+  margin-top: 8px;
+}
+
+.claim-form-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+
+/* ============================================
+   2. MODULE BUTTON VARIANTS
+
+   Base button styling comes from .btn.
+   ============================================ */
+
+.claim-form .claim-cancel-btn,
+.claim-card .claim-secondary-btn,
+.user-dashboard .dashboard-secondary-btn {
+  background: var(--white);
+  color: var(--text);
+  border: 1px solid var(--border);
+}
+
+.claim-form .claim-cancel-btn:hover:not(:disabled),
+.claim-card .claim-secondary-btn:hover:not(:disabled),
+.user-dashboard .dashboard-secondary-btn:hover:not(:disabled) {
+  background: var(--bg);
+}
+
+.claim-card .claim-danger-btn {
+  background: var(--danger);
+  color: var(--white);
+}
+
+.claim-card .claim-danger-btn:hover:not(:disabled) {
+  filter: brightness(0.9);
+}
+
+
+/* ============================================
+   3. CLAIM CARDS
+   ============================================ */
+
+.claim-card.card {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: 100%;
+  max-width: none;
+  min-width: 0;
+  margin: 0;
+}
+
+.claim-card-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.claim-card-header > div {
+  flex: 1;
+  min-width: 0;
+}
+
+.claim-card-header h3 {
+  font-size: 18px;
+  overflow-wrap: anywhere;
+}
+
+.claim-submitted-date {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+
+/* Claim status badges */
+
+.claim-status-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 10px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.claim-status-pending {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.claim-status-approved {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.claim-status-rejected {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+.claim-status-unknown {
+  background: var(--bg);
+  color: var(--muted);
+}
+
+
+/* Claimed item details */
+
+.claim-card-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+}
+
+.claim-card-image,
+.claim-card-image-placeholder {
+  flex-shrink: 0;
+  width: 100px;
+  height: 100px;
+  border-radius: 8px;
+}
+
+.claim-card-image {
+  display: block;
+  object-fit: cover;
+}
+
+.claim-card-image-placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px;
+  background: var(--bg);
+  border: 1px dashed var(--border);
+  color: var(--muted);
+  font-size: 12px;
+  text-align: center;
+}
+
+.claim-card-item-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.claim-card-item-info p {
+  margin-bottom: 6px;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+
+.claim-status-description {
+  padding: 12px;
+  background: var(--bg);
+  border-radius: 8px;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+
+/* Expandable claim details */
+
+.claim-card-details {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+}
+
+.claim-detail-section h4,
+.claim-review-section h4 {
+  margin-bottom: 6px;
+}
+
+.claim-detail-section p,
+.claim-review-section p {
+  font-size: 14px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.claim-review-section {
+  padding: 14px;
+  background: var(--bg);
+  border-radius: 8px;
+}
+
+.claim-review-section p + p {
+  margin-top: 6px;
+}
+
+
+/* Claim cancellation */
+
+.claim-cancel-confirmation {
+  padding: 14px;
+  background: #fee2e2;
+  color: #991b1b;
+  border-radius: 8px;
+}
+
+.claim-cancel-confirmation p {
+  margin-bottom: 12px;
+  font-size: 13px;
+}
+
+.claim-card-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: auto;
+}
+
+.claim-card-actions .btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+
+/* ============================================
+   4. MATCH SUGGESTIONS
+   ============================================ */
+
+.match-suggestions {
+  width: 100%;
+  min-width: 0;
+  margin: 24px 0;
+}
+
+.match-suggestions-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-bottom: 18px;
+}
+
+.match-suggestions-header h2 {
+  margin-bottom: 5px;
+  overflow-wrap: anywhere;
+}
+
+.match-suggestions-header p {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.match-refresh-btn {
+  flex-shrink: 0;
+}
+
+.match-results-summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 16px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.match-results-summary strong {
+  color: var(--text);
+}
+
+.match-results-grid {
+  display: grid;
+  grid-template-columns:
+    repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+  gap: 20px;
+}
+
+
+/* Matching cards */
+
+.match-card.card {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: none;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+}
+
+.match-image-wrapper {
+  width: 100%;
+  height: 180px;
+  overflow: hidden;
+  background: var(--bg);
+}
+
+.match-item-image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.match-image-placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.match-card-content {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  gap: 14px;
+  padding: 24px;
+}
+
+.match-card-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.match-card-header h3 {
+  font-size: 18px;
+  overflow-wrap: anywhere;
+}
+
+
+/* Lost and found item badges */
+
+.match-type-badge,
+.dashboard-report-type {
+  display: inline-flex;
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.match-type-found,
+.dashboard-type-found {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.match-type-lost,
+.dashboard-type-lost {
+  background: #dbeafe;
+  color: var(--primary-dark);
+}
+
+
+/* Matching score indicators */
+
+.match-score-section {
+  padding: 12px;
+  border-radius: 8px;
+  background: var(--bg);
+}
+
+.match-score-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.match-score-header strong {
+  font-size: 13px;
+}
+
+.match-score-value {
+  font-size: 22px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.match-progress-track {
+  width: 100%;
+  height: 8px;
+  overflow: hidden;
+  background: var(--border);
+  border-radius: 20px;
+}
+
+.match-progress-fill {
+  height: 100%;
+  border-radius: 20px;
+  transition: width 0.3s ease;
+}
+
+.match-score-section.match-excellent {
+  color: #166534;
+  background: #f0fdf4;
+}
+
+.match-score-section.match-strong {
+  color: var(--primary-dark);
+  background: #eff6ff;
+}
+
+.match-score-section.match-possible {
+  color: #92400e;
+  background: #fffbeb;
+}
+
+.match-score-section.match-low {
+  color: var(--muted);
+}
+
+.match-progress-fill.match-excellent {
+  background: var(--success);
+}
+
+.match-progress-fill.match-strong {
+  background: var(--primary);
+}
+
+.match-progress-fill.match-possible {
+  background: #d97706;
+}
+
+.match-progress-fill.match-low {
+  background: var(--muted);
+}
+
+
+/* Matching item information */
+
+.match-item-information p {
+  margin-bottom: 6px;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+
+.match-item-description {
+  font-size: 13px;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+
+.match-card-actions {
+  margin-top: auto;
+}
+
+.match-card-actions .btn {
+  display: block;
+  text-align: center;
+}
+
+.match-disclaimer {
+  margin-top: 18px;
+  padding: 14px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+
+/* ============================================
+   5. USER DASHBOARD
+
+   Page width and spacing are inherited
+   from the shared .container class.
+   ============================================ */
+
+.user-dashboard h2 {
+  margin-bottom: 16px;
+  font-size: 21px;
+}
+
+
+/* Dashboard welcome header */
+
+.dashboard-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 18px;
+
+  padding: 24px;
+  margin-bottom: 20px;
+
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--primary);
+  border-radius: 12px;
+}
+
+.dashboard-header > div {
+  flex: 1;
+  min-width: 0;
+}
+
+.dashboard-welcome-label {
+  margin-bottom: 5px;
+  color: var(--primary);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.dashboard-header h1 {
+  margin-bottom: 6px;
+  font-size: 30px;
+  overflow-wrap: anywhere;
+}
+
+.dashboard-header p:not(.dashboard-welcome-label) {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+
+/* Quick actions */
+
+.dashboard-quick-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 24px;
+}
+
+
+/* Dashboard navigation tabs */
+
+.dashboard-tabs {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+
+  padding: 6px;
+  margin-bottom: 24px;
+
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+
+.dashboard-tab {
+  flex: 1;
+  min-width: 110px;
+  padding: 11px 14px;
+
+  background: transparent;
+  color: var(--muted);
+  border: none;
+  border-radius: 8px;
+
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.dashboard-tab:hover {
+  background: var(--bg);
+  color: var(--primary);
+}
+
+.dashboard-tab.dashboard-tab-active {
+  background: var(--primary);
+  color: var(--white);
+}
+
+
+/* Dashboard statistics */
+
+.dashboard-stats-grid {
+  display: grid;
+  grid-template-columns:
+    repeat(auto-fit, minmax(min(100%, 190px), 1fr));
+  gap: 18px;
+  margin-bottom: 28px;
+}
+
+.dashboard-stat-card.card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 8px;
+
+  width: 100%;
+  max-width: none;
+  min-width: 0;
+  min-height: 120px;
+  margin: 0;
+
+  border: 1px solid var(--border);
+  border-top: 3px solid var(--primary);
+
+  font-family: inherit;
+  text-align: left;
+  cursor: pointer;
+
+  transition: border-color 0.2s;
+}
+
+.dashboard-stat-card:hover {
+  border-color: var(--primary);
+}
+
+.dashboard-stat-label {
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.dashboard-stat-value {
+  color: var(--text);
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 1.2;
+  font-variant-numeric: tabular-nums;
+}
+
+.dashboard-stat-card.dashboard-stat-pending {
+  border-top-color: #d97706;
+}
+
+.dashboard-stat-pending .dashboard-stat-value {
+  color: #92400e;
+}
+
+.dashboard-stat-card.dashboard-stat-approved,
+.dashboard-stat-card.dashboard-stat-found {
+  border-top-color: var(--success);
+}
+
+.dashboard-stat-approved .dashboard-stat-value,
+.dashboard-stat-found .dashboard-stat-value {
+  color: #166534;
+}
+
+.dashboard-stat-card.dashboard-stat-rejected {
+  border-top-color: var(--danger);
+}
+
+.dashboard-stat-rejected .dashboard-stat-value {
+  color: var(--danger);
+}
+
+.dashboard-stat-total .dashboard-stat-value,
+.dashboard-stat-lost .dashboard-stat-value,
+.dashboard-stat-matches .dashboard-stat-value {
+  color: var(--primary);
+}
+
+
+/* Dashboard section headers */
+
+.dashboard-section-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 24px 0 16px;
+}
+
+.dashboard-section-header h2 {
+  margin: 0;
+}
+
+.dashboard-section-header p {
+  margin-top: 5px;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+
+/* Dashboard filters */
+
+.dashboard-filters {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+
+.dashboard-filter {
+  padding: 8px 14px;
+
+  background: var(--white);
+  color: var(--muted);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.dashboard-filter:hover {
+  color: var(--primary);
+  border-color: var(--primary);
+}
+
+.dashboard-filter.dashboard-filter-active {
+  background: var(--primary);
+  color: var(--white);
+  border-color: var(--primary);
+}
+
+.dashboard-result-count {
+  margin-bottom: 14px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+
+/* Dashboard content grids */
+
+.dashboard-claims-grid {
+  display: grid;
+  grid-template-columns:
+    repeat(auto-fit, minmax(min(100%, 340px), 1fr));
+  gap: 20px;
+  margin-bottom: 24px;
+}
+
+.dashboard-reports-grid {
+  display: grid;
+  grid-template-columns:
+    repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+  gap: 20px;
+  margin-bottom: 24px;
+}
+
+
+/* ============================================
+   6. PERSONAL REPORT CARDS
+   ============================================ */
+
+.dashboard-report-card.card {
+  display: flex;
+  flex-direction: column;
+
+  width: 100%;
+  max-width: none;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+}
+
+.dashboard-report-image,
+.dashboard-report-placeholder {
+  width: 100%;
+  height: 180px;
+}
+
+.dashboard-report-image {
+  display: block;
+  object-fit: cover;
+}
+
+.dashboard-report-placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--bg);
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.dashboard-report-content {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  gap: 10px;
+  padding: 24px;
+}
+
+.dashboard-report-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.dashboard-report-header h3 {
+  font-size: 18px;
+  overflow-wrap: anywhere;
+}
+
+.dashboard-report-content p {
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+
+.dashboard-report-description {
+  color: var(--muted);
+}
+
+.dashboard-report-content .btn {
+  display: block;
+  margin-top: auto;
+  text-align: center;
+}
+
+
+/* Item lifecycle statuses */
+
+.dashboard-item-status {
+  display: inline-flex;
+  padding: 4px 9px;
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.dashboard-status-reported {
+  background: var(--bg);
+  color: var(--muted);
+}
+
+.dashboard-status-matched {
+  background: #dbeafe;
+  color: var(--primary-dark);
+}
+
+.dashboard-status-claim_submitted {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.dashboard-status-verified,
+.dashboard-status-returned {
+  background: #dcfce7;
+  color: #166534;
+}
+
+
+/* ============================================
+   7. DASHBOARD MATCHING SECTION
+   ============================================ */
+
+.dashboard-match-summary.card {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+
+  width: 100%;
+  max-width: none;
+  margin: 0 0 24px;
+}
+
+.dashboard-match-summary > div {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  text-align: center;
+}
+
+.dashboard-match-summary > div + div {
+  border-left: 1px solid var(--border);
+}
+
+.dashboard-match-summary strong {
+  color: var(--primary);
+  font-size: 28px;
+}
+
+.dashboard-match-summary span {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.dashboard-match-groups {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.dashboard-match-group {
+  min-width: 0;
+  padding: 18px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+
+.dashboard-source-item.card {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  border-left: 3px solid var(--primary);
+}
+
+.dashboard-source-item h3 {
+  margin: 6px 0;
+  overflow-wrap: anywhere;
+}
+
+.dashboard-source-item p {
+  margin-bottom: 6px;
+  color: var(--muted);
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+
+.dashboard-source-item > p:first-child {
+  color: var(--primary);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.dashboard-source-item .btn {
+  display: inline-flex;
+  margin-top: 10px;
+}
+
+.dashboard-match-group .match-suggestions {
+  margin-bottom: 0;
+}
+
+
+/* ============================================
+   8. LOADING AND EMPTY STATES
+   ============================================ */
+
+.dashboard-empty-state.card,
+.match-empty-state.card,
+.dashboard-loading.card,
+.match-loading-state.card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+
+  width: 100%;
+  max-width: none;
+  min-height: 180px;
+  margin: 0 0 20px;
+
+  text-align: center;
+}
+
+.dashboard-empty-state p,
+.match-empty-state p,
+.dashboard-loading p,
+.match-loading-state p {
+  max-width: 440px;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+
+/* Loading spinners */
+
+.dashboard-spinner,
+.match-loading-spinner {
+  width: 32px;
+  height: 32px;
+  border: 3px solid var(--border);
+  border-top-color: var(--primary);
+  border-radius: 50%;
+  animation: sheza-module-spin 0.8s linear infinite;
+}
+
+@keyframes sheza-module-spin {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+
+/* ============================================
+   9. ALERT LAYOUT
+
+   Shared .alert, .alert-error and
+   .alert-success provide base styling.
+   ============================================ */
+
+.user-dashboard .alert-success {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.user-dashboard .alert-error p,
+.match-suggestions .alert-error p {
+  margin-bottom: 10px;
+}
+
+.dashboard-dismiss-btn {
+  flex-shrink: 0;
+  padding: 0 6px;
+  background: transparent;
+  color: inherit;
+  border: none;
+  font-size: 22px;
+  cursor: pointer;
+}
+
+
+/* ============================================
+   10. ACCESSIBILITY
+   ============================================ */
+
+.user-dashboard button:focus-visible,
+.user-dashboard a:focus-visible,
+.claim-form button:focus-visible,
+.claim-form textarea:focus-visible,
+.claim-card button:focus-visible,
+.claim-card a:focus-visible,
+.match-suggestions button:focus-visible,
+.match-suggestions a:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 3px;
+}
+
+.user-dashboard button:disabled,
+.claim-form button:disabled,
+.claim-card button:disabled,
+.match-suggestions button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+
+/* ============================================
+   11. RESPONSIVE DESIGN
+
+   Aligned with shared responsive breakpoints.
+   ============================================ */
+
+@media (max-width: 768px) {
+
+  .dashboard-header {
+    padding: 18px;
+  }
+
+  .dashboard-header h1 {
+    font-size: 25px;
+  }
+
+  .dashboard-stats-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .dashboard-claims-grid,
+  .dashboard-reports-grid,
+  .match-results-grid {
+    gap: 14px;
+  }
+
+  .match-card-content,
+  .dashboard-report-content {
+    padding: 18px;
+  }
+
+  .dashboard-match-group {
+    padding: 14px;
+  }
+
+  .dashboard-match-summary.card {
+    gap: 10px;
+  }
+
+  .dashboard-match-summary strong {
+    font-size: 24px;
+  }
+
+  .dashboard-match-summary span {
+    font-size: 12px;
+  }
+
+  .claim-card-image,
+  .claim-card-image-placeholder {
+    width: 85px;
+    height: 85px;
+  }
+}
+
+
+@media (max-width: 480px) {
+
+  .dashboard-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .dashboard-header .dashboard-refresh-btn {
+    width: 100%;
+  }
+
+  .dashboard-quick-actions .btn {
+    flex: 1 1 120px;
+    text-align: center;
+  }
+
+  .dashboard-tabs {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .dashboard-tab {
+    min-width: 0;
+    padding: 10px 8px;
+    font-size: 13px;
+  }
+
+  .dashboard-stat-card.card {
+    min-height: 100px;
+    padding: 14px;
+  }
+
+  .dashboard-stat-label {
+    font-size: 12px;
+  }
+
+  .dashboard-stat-value {
+    font-size: 26px;
+  }
+
+  .dashboard-claims-grid,
+  .dashboard-reports-grid,
+  .match-results-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .dashboard-section-header {
+    align-items: flex-start;
+  }
+
+  .claim-form-actions .btn,
+  .claim-card-actions .btn {
+    flex: 1 1 120px;
+  }
+
+  .claim-item-image {
+    max-width: 100%;
+  }
+
+  .claim-card-item {
+    flex-direction: column;
+  }
+
+  .claim-card-image,
+  .claim-card-image-placeholder {
+    width: 100%;
+    height: 150px;
+  }
+
+  .dashboard-match-summary.card {
+    grid-template-columns: 1fr;
+  }
+
+  .dashboard-match-summary > div + div {
+    border-left: none;
+    border-top: 1px solid var(--border);
+    padding-top: 12px;
+  }
+
+  .dashboard-match-group {
+    padding: 10px;
+  }
+
+  .match-suggestions-header h2 {
+    font-size: 20px;
+  }
+}
+
+
+/* Reduced motion support */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .dashboard-spinner,
+  .match-loading-spinner {
+    animation: none;
+  }
+
+  .match-progress-fill,
+  .dashboard-stat-card {
+    transition: none;
+  }
+}
+
+
+/* Malaika: Shared UI, Navbar, Footer, Messages & Admin */
+.page-header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; margin-bottom: 1.5rem; }
+.page-title { font-size: 1.6rem; font-weight: 700; }
+.muted { color: #6b7280; font-size: 0.9rem; }
+.flex-row { display: flex; align-items: center; gap: 0.5rem; }
+.stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; margin-bottom: 1.5rem; }
+.btn-primary { background: #0f766e; color: #fff; }
+.btn-primary:hover:not(:disabled) { background: #115e59; }
+.btn-secondary { background: #fff; color: #111827; border: 1px solid #e5e7eb; }
+.btn-danger { background: #e11d48; color: #fff; }
+.btn-danger:hover:not(:disabled) { background: #be123c; }
+.btn-sm { padding: 0.38rem 0.75rem; font-size: 0.8rem; }
+.table-wrapper { width: 100%; overflow-x: auto; background: #fff; border: 1px solid #e5e7eb; border-radius: 12px; }
+.table { width: 100%; border-collapse: collapse; text-align: left; font-size: 0.88rem; }
+.table th, .table td { padding: 0.8rem 1rem; border-bottom: 1px solid #e5e7eb; white-space: nowrap; }
+.table th { background: #f9fafb; font-size: 0.76rem; text-transform: uppercase; color: #6b7280; }
+.badge { display: inline-flex; align-items: center; padding: 0.2rem 0.6rem; font-size: 0.75rem; font-weight: 600; border-radius: 999px; text-transform: capitalize; }
+.badge-teal { background: #ccfbf1; color: #115e59; }
+.badge-green { background: #d1fae5; color: #065f46; }
+.badge-amber { background: #fef3c7; color: #92400e; }
+.badge-red { background: #ffe4e6; color: #9f1239; }
+.badge-gray { background: #f3f4f6; color: #374151; }
+.navbar { position: sticky; top: 0; z-index: 50; background: rgba(255,255,255,0.92); backdrop-filter: blur(8px); border-bottom: 1px solid #e5e7eb; }
+.nav-inner { max-width: 1140px; margin: 0 auto; padding: 0.75rem 1.25rem; display: flex; align-items: center; justify-content: space-between; }
+.nav-brand { display: flex; align-items: center; gap: 0.5rem; font-weight: 700; font-size: 1.15rem; color: #111827; text-decoration: none; }
+.brand-icon { width: 32px; height: 32px; border-radius: 8px; background: #0f766e; color: #fff; display: flex; align-items: center; justify-content: center; }
+.nav-links { display: flex; align-items: center; gap: 0.25rem; }
+.nav-link { display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.45rem 0.75rem; border-radius: 8px; font-size: 0.88rem; font-weight: 600; color: #6b7280; text-decoration: none; }
+.nav-link.active { color: #0f766e; background: #f0fdfa; }
+.nav-toggle { display: none; background: none; border: 1px solid #e5e7eb; border-radius: 8px; padding: 0.4rem; cursor: pointer; }
+.nav-drawer { display: flex; flex-direction: column; gap: 0.35rem; padding: 0.75rem 1.25rem 1.25rem; border-top: 1px solid #e5e7eb; background: #fff; }
+.footer { margin-top: auto; border-top: 1px solid #e5e7eb; background: #fff; padding: 1.25rem; font-size: 0.85rem; color: #6b7280; }
+.center-box { display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 0.65rem; padding: 2.5rem 1rem; }
