@@ -41,6 +41,29 @@ const Admin = () => {
     }
   };
 
+  const reviewClaim = async (c, status) => {
+    try {
+      const { data } = await api.put(`/admin/claims/${c._id}/status`, { status });
+      setClaims((prev) => prev.map((x) => (x._id === c._id ? data : x)));
+      setItems((prev) => prev.map((i) => (i._id === data.itemId?._id ? { ...i, status: data.itemId.status } : i)));
+      setStats((s) => ({ ...s, pendingClaims: Math.max(0, s.pendingClaims - 1) }));
+      toast.success(`Claim ${status}`);
+    } catch (err) {
+      toast.error(err.response?.data?.message || 'Could not update claim');
+    }
+  };
+
+  const markReturned = async (c) => {
+    try {
+      const { data } = await api.put(`/admin/claims/${c._id}/return`);
+      setClaims((prev) => prev.map((x) => (x._id === c._id ? data : x)));
+      setItems((prev) => prev.map((i) => (i._id === data.itemId?._id ? { ...i, status: data.itemId.status } : i)));
+      toast.success('Item marked as returned');
+    } catch (err) {
+      toast.error(err.response?.data?.message || 'Could not update item');
+    }
+  };
+
   const confirmDelete = async () => {
     try {
       setDeleting(true);
@@ -153,14 +176,28 @@ const Admin = () => {
       {tab === 'claims' && (claims.length === 0 ? <EmptyState title="No claims submitted" /> : (
         <div className="table-wrapper">
           <table className="table">
-            <thead><tr><th>Item</th><th>Claimant</th><th>Status</th><th>Date</th></tr></thead>
+            <thead><tr><th>Item</th><th>Claimant</th><th>Status</th><th>Item status</th><th>Date</th><th>Actions</th></tr></thead>
             <tbody>
               {claims.map((c) => (
                 <tr key={c._id}>
                   <td><strong>{c.itemId?.title || 'Item'}</strong></td>
                   <td>{c.claimant?.name || 'User'}</td>
-                  <td><span className="badge badge-amber">{c.status}</span></td>
+                  <td><span className={`badge ${c.status === 'approved' ? 'badge-green' : c.status === 'rejected' ? 'badge-red' : 'badge-amber'}`}>{c.status}</span></td>
+                  <td><span className="badge badge-gray">{(c.itemId?.status || '').replace('_', ' ')}</span></td>
                   <td>{new Date(c.createdAt).toLocaleDateString()}</td>
+                  <td>
+                    <div className="flex-row">
+                      {c.status === 'pending' && (
+                        <>
+                          <button type="button" className="btn btn-primary btn-sm" onClick={() => reviewClaim(c, 'approved')}>Approve</button>
+                          <button type="button" className="btn btn-danger btn-sm" onClick={() => reviewClaim(c, 'rejected')}>Reject</button>
+                        </>
+                      )}
+                      {c.status === 'approved' && c.itemId?.status !== 'returned' && (
+                        <button type="button" className="btn btn-secondary btn-sm" onClick={() => markReturned(c)}>Mark returned</button>
+                      )}
+                    </div>
+                  </td>
                 </tr>
               ))}
             </tbody>

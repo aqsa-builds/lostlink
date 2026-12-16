@@ -97,3 +97,71 @@ exports.getAllClaims = async (req, res, next) => {
     next(error);
   }
 };
+
+// PUT /api/admin/claims/:id/status   body: { status: 'approved' | 'rejected', reviewNotes? }
+exports.reviewClaim = async (req, res, next) => {
+  try {
+    const { status, reviewNotes = '' } = req.body || {};
+    if (!['approved', 'rejected'].includes(status)) {
+      res.status(400);
+      throw new Error('Status must be approved or rejected');
+    }
+    const claim = await Claim.findById(req.params.id);
+    if (!claim) {
+      res.status(404);
+      throw new Error('Claim not found');
+    }
+    if (claim.status !== 'pending') {
+      res.status(400);
+      throw new Error('Only pending claims can be reviewed');
+    }
+
+    claim.status = status;
+    claim.reviewedBy = req.user._id;
+    claim.reviewedAt = new Date();
+    claim.reviewNotes = String(reviewNotes).trim().slice(0, 1000);
+    await claim.save();
+
+    // Keep the item status in sync with the claim
+    if (status === 'approved') {
+      await Item.findByIdAndUpdate(claim.itemId, { status: 'verified' });
+    } else {
+      const stillActive = await Claim.exists({
+        itemId: claim.itemId,
+        status: { $in: ['pending', 'approved'] },
+      });
+      if (!stillActive) {
+        await Item.findByIdAndUpdate(claim.itemId, { status: 'reported' });
+      }
+    }
+
+    const updated = await Claim.findById(claim._id)
+      .populate('itemId', 'title type status')
+      .populate('claimant', 'name email');
+    res.json(updated);
+  } catch (error) {
+    next(error);
+  }
+};
+
+// PUT /api/admin/claims/:id/return  (item handed back to its owner)
+exports.markReturned = async (req, res, next) => {
+  try {
+    const claim = await Claim.findById(req.params.id);
+    if (!claim) {
+      res.status(404);
+      throw new Error('Claim not found');
+    }
+    if (claim.status !== 'approved') {
+      res.status(400);
+      throw new Error('Only approved claims can be marked as returned');
+    }
+    await Item.findByIdAndUpdate(claim.itemId, { status: 'returned' });
+    const updated = await Claim.findById(claim._id)
+      .populate('itemId', 'title type status')
+      .populate('claimant', 'name email');
+    res.json(updated);
+  } catch (error) {
+    next(error);
+  }
+};

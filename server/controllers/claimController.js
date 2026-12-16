@@ -132,6 +132,9 @@ const createClaim = async (req, res, next) => {
       status: 'pending',
     });
 
+    // Status tracking: the item now has a claim waiting for review
+    await Item.findByIdAndUpdate(itemId, { status: 'claim_submitted' });
+
     // Include item information in the response
     await claim.populate(
       'itemId',
